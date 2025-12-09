@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encuesta Presidencial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Encuesta rápida</p>
+        <h1>Elecciones Presidenciales</h1>
+        <p class="lede">Responde en segundos. Los resultados se muestran en vivo con porcentajes claros y fáciles de leer.</p>
+      </div>
+      <div class="badge">4 preguntas</div>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <div class="card__header">
+        <div>
+          <p class="eyebrow">Participa</p>
+          <h2 id="form-title">Cuéntanos tu preferencia</h2>
+          <p class="muted">Tus respuestas se guardan solo en este dispositivo para mostrar el resumen.</p>
+        </div>
+        <p class="pill">Flexible y minimalista</p>
+      </div>
+
+      <form id="survey-form" class="form" novalidate>
+        <div class="field">
+          <label for="candidate">1. ¿Si las elecciones presidenciales fueran mañana, por qué candidato votarías?</label>
+          <div class="hint">Selecciona una opción.</div>
+          <select id="candidate" name="candidate" required>
+            <option value="" selected>Elige una opción</option>
+          </select>
+          <p class="error" data-error-for="candidate"></p>
+        </div>
+
+        <div class="field">
+          <label for="age">2. Edad</label>
+          <div class="hint">Introduce tu edad en años.</div>
+          <input id="age" name="age" type="number" min="16" max="100" inputmode="numeric" required />
+          <p class="error" data-error-for="age"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>3. Sexo</legend>
+          <div class="hint">Selecciona la opción que mejor te describa.</div>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="gender" value="Femenino" required />
+              <span>Femenino</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="gender" value="Masculino" required />
+              <span>Masculino</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="gender" value="Otro" required />
+              <span>Otro</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="gender" value="Prefiero no decirlo" required />
+              <span>Prefiero no decirlo</span>
+            </label>
+          </div>
+          <p class="error" data-error-for="gender"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="district">4. Distrito</label>
+          <div class="hint">Nombre del distrito donde votas.</div>
+          <input id="district" name="district" type="text" autocomplete="address-level2" required />
+          <p class="error" data-error-for="district"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="button">Enviar respuesta</button>
+          <p class="small muted">Al enviar verás el resumen actualizado al instante.</p>
+        </div>
+
+        <div class="status" role="status" aria-live="polite" id="form-status"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="summary-title">
+      <div class="card__header">
+        <div>
+          <p class="eyebrow">Resumen</p>
+          <h2 id="summary-title">Resultados de la pregunta 1</h2>
+          <p class="muted">Porcentaje de preferencia acumulado según las respuestas ingresadas.</p>
+        </div>
+        <button class="ghost" type="button" id="reset-data" aria-label="Reiniciar respuestas">Reiniciar</button>
+      </div>
+
+      <div id="summary" class="summary" role="list"></div>
+      <p class="muted small" id="total-responses">Aún no hay respuestas.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
